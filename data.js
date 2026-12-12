@@ -1,22 +1,24 @@
-// Datos verificados vía Skyscanner DE (EUR) el 2026-12-12 (Europe/Berlin).
-// Ventana: salida y regreso entre 2027-02-01 y 2027-05-31. Estadía 14-20 noches.
-// LEJ-FRA-EZE todo en avión: precio con conexión en FRA NO confirmado en la fuente leída
-// (Skyscanner LEJ-EZE muestra 1 escala pero no nombra la ciudad de conexión).
-// Espera en FRA en la vuelta: NO confirmada (<3 h no verificado), por eso la vuelta
-// se muestra como EZE-FRA en avión + FRA-LEJ en tren (tren separado, sin precio/horario inventado).
+// Datos verificados el 2026-12-12 (Europe/Berlin). Fuentes públicas: Skyscanner DE / Google Flights.
+// Ventana: salida y regreso entre 2027-02-01 y 2027-05-31. Estadía 14-20 noches, mínimo 14.
+// REGLA OBLIGATORIA: máximo 1 escala entre Leipzig y Buenos Aires, y esa única escala debe ser Frankfurt.
+// Ida válida: LEJ → FRA → EZE en avión, todo incluido en la combinación.
+// Vuelta en avión EZE→FRA→LEJ solo si espera en FRA <3 h confirmada en la fuente;
+// si no, EZE→FRA en avión + tren FRA→LEJ (tren separado, sin precio/horario inventado).
+// CORRECCIÓN 12 dic 2026: se eliminaron las opciones con escala en otra ciudad. No son válidas.
+// Estado al 12 dic 2026: ninguna combinación LEJ→FRA→EZE con precio en EUR y conexión en FRA
+// confirmada por nombre en la fuente en feb-may 2027. Skyscanner DE devolvió captcha y
+// Google Flights devolvió verificación; las búsquedas no nombraron Frankfurt como conexión.
+// Por eso la lista de opciones válidas queda vacía: no se rellena con otra ciudad de conexión.
 window.FLIGHT_DATA = {
   updated: "2026-12-12 Europe/Berlin",
-  source: "Skyscanner DE (EUR)",
+  source: "Skyscanner DE / Google Flights (EUR)",
   currency: "EUR",
-  flights: [
-    {id:"fra-2027-02-16-15n", origin:"FRA", dest:"EZE", depart:"2027-02-16", ret:"2027-03-03", nights:15, price:889, airline:"Air Canada", stops:1, duration:"1 escala", priority:false, viaFraOutbound:false, returnMode:"tren", returnWait:"no confirmada"},
-    {id:"lej-2027-03-15-14n", origin:"LEJ", dest:"EZE", depart:"2027-03-15", ret:"2027-03-29", nights:14, price:1171, airline:"Austrian / Air Canada", stops:1, duration:"1 escala", priority:true, viaFraOutbound:false, returnMode:"tren", returnWait:"no confirmada"}
-  ],
+  flights: [],
   notes: [
-    "LEJ→FRA→EZE todo en avión: sin precio confirmado con conexión en FRA en feb-may 2027 en la fuente leída.",
-    "LEJ-EZE €1.171 (15-29 mar, 14 noches): 1 escala, ciudad de conexión no indicada por la fuente.",
-    "FRA-EZE €889 (16 feb-3 mar, 15 noches): Air Canada, 1 escala.",
-    "Vuelta: espera en FRA no confirmada (<3 h no verificado) → avión EZE-FRA + tren FRA-LEJ, tren no incluido en el precio.",
-    "Precios en EUR verificados el 12 dic 2026; pueden cambiar al comprar."
+    "Regla: máximo 1 escala, y esa escala es Frankfurt. Opciones con escala en otra ciudad eliminadas.",
+    "LEJ→FRA→EZE todo en avión: sin precio en EUR confirmado con conexión en FRA en feb-may 2027 en la fuente leída el 12 dic 2026.",
+    "No se muestra ninguna opción con escala en otra ciudad. Una tarifa de 1 escala sin ciudad nombrada no cuenta como vía Frankfurt.",
+    "Vuelta: solo EZE→FRA→LEJ en avión si la espera en FRA es <3 h y está confirmada; si no, avión EZE→FRA + tren FRA→LEJ, tren no incluido en el precio.",
+    "Si aparece una combinación LEJ-FRA-EZE confirmada en EUR (14-20 noches, feb-may 2027), se agrega acá. Precios pueden cambiar al comprar."
   ]
 };

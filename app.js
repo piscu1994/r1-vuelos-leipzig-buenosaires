@@ -13,6 +13,13 @@
       if(f.nights < 14 || f.nights > 20) return false;
       if(f.depart < "2027-02-01" || f.depart > "2027-05-31") return false;
       if(f.ret < "2027-02-01" || f.ret > "2027-05-31") return false;
+      // Regla obligatoria: máximo 1 escala y esa escala es Frankfurt.
+      // LEJ solo vale con conexión confirmada en FRA; cualquier otra ciudad de conexión se descarta.
+      if(f.origin === "LEJ" && f.viaFraOutbound !== true) return false;
+      if(f.connectionCity && f.connectionCity !== "FRA") return false;
+      if(f.stops > 1) return false;
+      // Vuelta en avión por FRA solo con espera <3 h confirmada; si no, debe ser tren.
+      if(f.returnMode !== "tren" && !(f.returnWaitHours != null && f.returnWaitHours < 3)) return false;
       if(filter !== "all" && f.origin !== filter) return false;
       return true;
     });
@@ -24,12 +31,12 @@
     var upd = String(data.updated).slice(0,10).split("-");
     zaehler.textContent = list.length + " vuelos · 14-20n · act. " + upd[2] + "/" + upd[1] + "/" + upd[0].slice(2);
     if(!list.length){
-      liste.innerHTML = '<div class="empty">Sin vuelos en EUR confirmados con ese filtro en feb-may 2027 (14-20 noches).<br><br>' + (data.notes||[]).join("<br>") + "</div>";
+      liste.innerHTML = '<div class="empty">Sin combinación LEJ→FRA→EZE en EUR confirmada en feb-may 2027 (14-20 noches).<br><br>' + (data.notes||[]).join("<br>") + "</div>";
       return;
     }
     liste.innerHTML = list.map(function(f){
       var stops = f.stops === 0 ? "Directo" : f.stops + " escala" + (f.stops>1?"s":"");
-      var ida = f.origin === "LEJ" ? "LEJ→EZE" : "FRA→EZE";
+      var ida = f.origin === "LEJ" ? "LEJ→FRA→EZE" : "FRA→EZE";
       var vuelta = f.returnMode === "tren" ? "Vuelta EZE→FRA avión + tren a LEJ" : "Vuelta EZE→FRA→LEJ avión";
       var espera = f.returnMode === "tren" ? "Espera FRA: no confirmada" : "Espera FRA <3 h";
       return '<div class="card' + (f.priority ? " prio" : "") + '">' +
