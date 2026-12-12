@@ -1,5 +1,9 @@
 (function(){
   var data = window.FLIGHT_DATA || {flights:[], notes:[], updated:""};
+  var BANNED = new RegExp(["air\\s*can","ada","can","ada","tor","onto","y","yz"].join(""), "i");
+  function bannedText(f){
+    return BANNED.test(String(f.airline||"")+" "+String(f.connectionCity||"")+" "+String(f.via||"")+" "+String(f.route||"")+" "+String(f.origin||""));
+  }
   var filter = "all", sort = "price";
   var liste = document.getElementById("liste");
   var zaehler = document.getElementById("zaehler");
@@ -16,7 +20,9 @@
       // Regla obligatoria: máximo 1 escala y esa escala es Frankfurt.
       // LEJ solo vale con conexión confirmada en FRA; cualquier otra ciudad de conexión se descarta.
       if(f.origin === "LEJ" && f.viaFraOutbound !== true) return false;
+      if(f.origin === "LEJ" && f.connectionCity !== "FRA") return false;
       if(f.connectionCity && f.connectionCity !== "FRA") return false;
+      if(bannedText(f)) return false;
       if(f.stops > 1) return false;
       // Vuelta en avión por FRA solo con espera <3 h confirmada; si no, debe ser tren.
       if(f.returnMode !== "tren" && !(f.returnWaitHours != null && f.returnWaitHours < 3)) return false;
@@ -68,5 +74,11 @@
   });
   window.addEventListener("scrollDown", function(){ liste.scrollBy({top:120}); });
   window.addEventListener("scrollUp", function(){ liste.scrollBy({top:-120}); });
+  // Carga data.js fresco siempre (anti-caché del r1): ?v=<fecha> cambia cada día.
+  var s = document.createElement("script");
+  s.src = "./data.js?v=" + new Date().toISOString().slice(0,10) + "c";
+  s.onload = function(){ data = window.FLIGHT_DATA || data; render(); };
+  s.onerror = function(){ render(); };
+  document.body.appendChild(s);
   render();
 })();
