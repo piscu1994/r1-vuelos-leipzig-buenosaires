@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vuelos a Buenos Aires</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div id="titel">Vuelos a Buenos Aires</div>
+    <div id="filter" role="group" aria-label="Origen">
+      <span class="f on" data-f="all">Ambos</span>
+      <span class="f" data-f="FRA">FRA</span>
+      <span class="f" data-f="LEJ">LEJ</span>
+    </div>
+    <div id="sort" role="group" aria-label="Orden">
+      <span class="s on" data-s="price">Precio</span>
+      <span class="s" data-s="dur">Duración</span>
+      <span class="s" data-s="stops">Escalas</span>
+    </div>
+    <div id="zaehler"></div>
+  </header>
+  <main id="liste"></main>
+  <footer><span>Rueda: mover · Botón: cambiar origen</span></footer>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
