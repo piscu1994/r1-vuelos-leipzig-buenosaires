@@ -2,7 +2,7 @@ import json, sys
 # Uso: python3 make_qr.py <url-publicada> [salida.png]
 url = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else "qr-vuelos-buenosaires.png"
-payload = json.dumps({"title":"Vuelos a Buenos Aires","url":url,"description":"Vuelos Frankfurt/Leipzig a Buenos Aires, ene-jul 2027, 14-21 noches. Precios verificados en Google Flights.","iconUrl":"","themeColor":"#FE5000"}, ensure_ascii=False, separators=(",",":"))
+payload = json.dumps({"title":"Vuelos a Buenos Aires","url":url,"description":"Vuelos Frankfurt a Buenos Aires, feb-may 2027, 14-20 noches. Precios verificados en Google Flights.","iconUrl":"","themeColor":"#FE5000"}, ensure_ascii=False, separators=(",",":"))
 print(payload)
 try:
     import qrcode

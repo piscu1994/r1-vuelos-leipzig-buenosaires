@@ -15,4 +15,4 @@ main{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 8p
 .price{font-size:20px;font-weight:800;color:#FE5000;margin-top:2px;line-height:1.15}
 .badge{display:inline-block;background:#FE5000;color:#000;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px;margin-left:5px;vertical-align:middle}
 .empty{font-size:14px;line-height:1.4;color:#ddd;padding:12px 2px}
-footer{flex:0 0 auto;width:240px;max-width:240px;padding:7px 8px;font-size:11px;color:#888;border-top:1px solid #222;background:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{flex:0 0 auto;width:240px;max-width:240px;padding:5px 8px;font-size:11px;line-height:1.2;color:#888;border-top:1px solid #222;background:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
