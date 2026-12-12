@@ -14,7 +14,7 @@ from pathlib import Path
 p = Path(__file__).resolve().parent.parent / "data.js"
 t = p.read_text(encoding="utf-8")
 today = date.today().isoformat()
-t2 = re.sub(r'updated:\s*"[^"]*"', f'updated: "{today}"', t, count=1)
+t2 = re.sub(r'updated:\s*"[^"]*"', f'updated: "{today} Europe/Berlin"', t, count=1)
 if t2 != t:
     p.write_text(t2, encoding="utf-8")
     print(f"data.js actualizado a {today}")

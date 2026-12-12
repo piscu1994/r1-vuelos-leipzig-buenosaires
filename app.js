@@ -21,7 +21,8 @@
       if(sort === "dur") return durMin(a.duration) - durMin(b.duration) || a.price - b.price;
       return a.stops - b.stops || a.price - b.price;
     });
-    zaehler.textContent = list.length + " vuelos · 14-20 noches · feb-may · act. " + String(data.updated).slice(0,10);
+    var upd = String(data.updated).slice(0,10).split("-");
+    zaehler.textContent = list.length + " vuelos · 14-20n · act. " + upd[2] + "/" + upd[1] + "/" + upd[0].slice(2);
     if(!list.length){
       liste.innerHTML = '<div class="empty">Sin vuelos en EUR confirmados con ese filtro en feb-may 2027 (14-20 noches).<br><br>' + (data.notes||[]).join("<br>") + "</div>";
       return;
