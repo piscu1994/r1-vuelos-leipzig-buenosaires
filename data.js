@@ -10,7 +10,9 @@ window.FLIGHT_DATA = {
   flights: [
     {origin:"FRA", depart:"2027-02-01", ret:"2027-02-15", nights:14, price:1140, currency:"EUR", airline:"Lufthansa", stops:0, duration:"13:50", found:"2026-10-30"},
     {origin:"FRA", depart:"2027-03-29", ret:"2027-04-15", nights:17, price:1193, currency:"EUR", airline:"Lufthansa", stops:0, duration:"13:45", found:"2026-11-05"},
-    {origin:"FRA", depart:"2027-05-03", ret:"2027-05-20", nights:17, price:1046, currency:"EUR", airline:"Lufthansa", stops:0, duration:"13:45", found:"2026-11-08"}
+    {origin:"FRA", depart:"2027-05-03", ret:"2027-05-20", nights:17, price:1046, currency:"EUR", airline:"Lufthansa", stops:0, duration:"13:45", found:"2026-11-08"},
+    {origin:"FRA", depart:"2027-04-28", ret:"2027-05-12", nights:14, price:1051, currency:"EUR", airline:"Lufthansa", stops:0},
+    {origin:"FRA", depart:"2027-05-10", ret:"2027-05-26", nights:16, price:1048, currency:"EUR", airline:"Lufthansa", stops:0}
   ],
   notes: [
     "Solo Frankfurt (FRA) <-> Buenos Aires Ezeiza (EZE). Directo preferido.",
