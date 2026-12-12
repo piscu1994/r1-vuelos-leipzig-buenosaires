@@ -10,7 +10,9 @@
   function durMin(s){ var n = s.match(/(\d+)\s*h\s*(\d+)?/); return n ? (parseInt(n[1],10)*60 + parseInt(n[2]||"0",10)) : 9999; }
   function render(){
     var list = data.flights.filter(function(f){
-      if(f.nights < 14 || f.nights > 21) return false;
+      if(f.nights < 14 || f.nights > 20) return false;
+      if(f.depart < "2027-02-01" || f.depart > "2027-05-31") return false;
+      if(f.ret < "2027-02-01" || f.ret > "2027-05-31") return false;
       if(filter !== "all" && f.origin !== filter) return false;
       return true;
     });
@@ -19,21 +21,21 @@
       if(sort === "dur") return durMin(a.duration) - durMin(b.duration) || a.price - b.price;
       return a.stops - b.stops || a.price - b.price;
     });
-    zaehler.textContent = list.length + " vuelos · 14-21 noches · ene-jul 2027 · act. " + data.updated;
+    zaehler.textContent = list.length + " vuelos · 14-20 noches · feb-may · act. " + String(data.updated).slice(0,10);
     if(!list.length){
-      var msg = filter === "LEJ"
-        ? "Sin precio confirmado LEJ-EZE ene-jul 2027 en las lecturas del 12 dic 2026. FRA directo sí tiene precios."
-        : "Sin vuelos con ese filtro.";
-      liste.innerHTML = '<div class="empty">' + msg + "<br><br>" + (data.notes||[]).join("<br>") + "</div>";
+      liste.innerHTML = '<div class="empty">Sin vuelos en EUR confirmados con ese filtro en feb-may 2027 (14-20 noches).<br><br>' + (data.notes||[]).join("<br>") + "</div>";
       return;
     }
     liste.innerHTML = list.map(function(f){
       var stops = f.stops === 0 ? "Directo" : f.stops + " escala" + (f.stops>1?"s":"");
+      var ida = f.origin === "LEJ" ? "LEJ→EZE" : "FRA→EZE";
+      var vuelta = f.returnMode === "tren" ? "Vuelta EZE→FRA avión + tren a LEJ" : "Vuelta EZE→FRA→LEJ avión";
+      var espera = f.returnMode === "tren" ? "Espera FRA: no confirmada" : "Espera FRA <3 h";
       return '<div class="card' + (f.priority ? " prio" : "") + '">' +
-        '<div class="route">' + f.origin + " → EZE" + (f.priority ? '<span class="badge">MAR-MAY</span>' : "") + "</div>" +
+        '<div class="route">' + ida + (f.priority ? '<span class="badge">14 NOCHES</span>' : "") + "</div>" +
         '<div class="meta">' + fmtDate(f.depart) + " → " + fmtDate(f.ret) + " · " + f.nights + " noches<br>" +
-        f.airline + " · " + stops + " · " + f.duration + "</div>" +
-        '<div class="price">US$' + f.price.toLocaleString("en-US") + "</div></div>";
+        f.airline + " · " + stops + "<br>" + vuelta + "<br>" + espera + "</div>" +
+        '<div class="price">€' + f.price.toLocaleString("de-DE") + "</div></div>";
     }).join("");
     liste.scrollTop = 0;
   }
