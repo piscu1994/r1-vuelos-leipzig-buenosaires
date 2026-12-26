@@ -4,7 +4,7 @@
 // Si hay 1 escala, la ciudad de conexión debe estar nombrada en la fuente; si no se nombra, no se incluye.
 // Precios hallados en las fechas indicadas por la fuente; pueden cambiar al comprar.
 window.FLIGHT_DATA = {
-  updated: "2026-12-25 Europe/Berlin",
+  updated: "2026-12-26 Europe/Berlin",
   source: "Direktflug.de (EUR)",
   currency: "EUR",
   flights: [
